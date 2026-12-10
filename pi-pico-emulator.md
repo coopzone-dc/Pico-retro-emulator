@@ -19,7 +19,7 @@ If preparing a card from `sdcard.zip`, format it as FAT32, then copy the content
 
 ## Apple-1
 
-Use `apple1.uf2` for the standard build. The `apple1_withACIA.uf2` variant provides the alternate ACIA cassette interface. The supplied tape images are in `apple1/tape/`; the included `BASIC` image and `BASIC.MAP` are already configured for autoloading. Do not rename the image or map file unless you also update the matching configuration.
+Use `apple1.uf2` for the standard build. `apple1_withACIA.uf2` adds an emulated 68B50 ACIA and a second USB serial port; this is separate from the Apple Cassette Interface (ACI) described below. The supplied tape images are in `apple1/tape/`; the included `BASIC` image and `BASIC.MAP` are already configured for autoloading. Do not rename the image or map file unless you also update the matching configuration.
 
 Open a serial terminal on the Pico USB serial port. After the terminal connects, the emulator prints a banner and returns to the Woz Monitor prompt (`\`). Lowercase keyboard input is converted to uppercase. Press **Ctrl+]** to reset the emulated Apple-1; this resets the monitor while retaining RAM contents.
 
@@ -35,13 +35,33 @@ At the Woz Monitor prompt:
 
 Integer BASIC starts with the `E000R` command. At its `>` prompt, enter BASIC commands. The guide's image and map are supplied on the card; no manual BASIC installation is needed for the prepared card.
 
+### Using the cassette interface
+
+The Apple Cassette Interface (ACI) can read and write either a physical cassette recorder or tape image files on the SD card. From the Woz Monitor, enter `C100R` to open the ACI. At its `*` prompt, press `?` for the command summary; press Return on a blank line to leave the ACI and return to the Woz Monitor.
+
+#### Physical cassette
+
+The Pico board needs the ACI audio connections described in the [Apple1-pico cassette guide](https://github.com/coopzone-dc/Apple1-pico/blob/main/CASSETTE.md): GP0 (Pico pin 1) is audio output, GP26/ADC0 (pin 31) is audio input, and the Pico and recorder share ground. Use the guide's coupling, bias, and attenuation circuit between the recorder and GPIO pins. Do not connect a cassette headphone or microphone jack directly to a Pico GPIO pin.
+
+To record memory, connect the recorder's input to the ACI output, start **Record + Play**, then type the memory range and `W`, for example `0300.03FFW`, and press Return. When the transfer finishes and the ACI returns to the Woz Monitor, stop the recorder. To load, rewind the tape, type the matching range and `R` (for example `0300.03FFR`) but do not press Return yet. Start playback, wait about 1–2 seconds into the leader tone, then press Return. The on-board LED flashes during transfer. Keep playback volume steady; if the load times out, check the connections and raise the volume slightly.
+
+Use the same start and end addresses that were used when recording. Physical cassette commands omit a filename and return to the Woz Monitor when the transfer finishes.
+
+#### Tape images on the SD card
+
+SD-card tape files live in `/apple1/tape/`. Use the tape's name after the range; for example, `0300.03FFW GAME` saves memory and creates `GAME.MAP`, while `0300.03FFR GAME` loads it back to the same range. The supplied card's BASIC image is named `BASIC`, so `R BASIC` loads it using `BASIC.MAP`. If you have named the image `GAME.DAT`, include `.DAT` in the command as well. Use `L` or `DIR` at the `*` prompt to list indexed tape images. `R GAME` loads the ranges recorded in `GAME.MAP`.
+
+To load an image automatically on cold boot, its `.MAP` file must contain the `AUTO` flag and the load range. The supplied `BASIC.MAP` is already set up this way. An optional `ENTRY` address is only a reminder shown in the listing; it does not run the program. SD-card commands stay at the ACI `*` prompt after completion.
+
+For the full command list, wiring diagram, and troubleshooting details, see the [CASSETTE.md guide](https://github.com/coopzone-dc/Apple1-pico/blob/main/CASSETTE.md).
+
 ## RunCPM
 
 RunCPM starts a CP/M command prompt in the terminal. The supplied card includes the boot environment under `runcpm/A/0/` and starter utilities such as `MBASIC.COM`, `PIP.COM`, `XMODEM.COM`, and `Z80ASM.COM`. For the complete included software list, read `runcpm/A/0/1STREAD.ME` on the card.
 
 Files in the card folders correspond to CP/M drives and user areas. For example, `runcpm/A/0/` is drive A, user 0. You can add or remove ordinary CP/M files by copying them to or from the matching folder on a computer, while the Pico is disconnected. Keep the existing directory structure. Use CP/M commands such as `DIR` to see files and `MBASIC` to start BASIC.
 
-The included card has a ready-to-use system. Instructions elsewhere for rebuilding firmware or changing Console Command Processors are for developers and are not required for normal use.
+The included card has a ready-to-use system. For build instructions, firmware options, and other RunCPM-specific details, see the [RunCPM Pico SDK project on GitHub](https://github.com/coopzone-dc/RunCPM_using_pico_sdk). These steps are for developers and are not required for normal use.
 
 ## RC2040
 
@@ -51,7 +71,7 @@ Open a terminal on the Pico USB serial port. At the Small Computer Monitor (`*`)
 
 Use `*CPM` to start the included CP/M environment. The SD-card image and configuration are already supplied. Do not change image formats or configuration unless you are intentionally preparing a different disk setup.
 
-## RC2040 with RomWBW
+## RomWBW
 
 Use `RomWBW.uf2`. This build reads its files from the card's `romwbw` folder. The folder includes a RomWBW ROM, disk images, and configuration. Keep these files together. The bundled note at `romwbw/readme.md` describes the advanced configuration and disk image requirements.
 
@@ -59,10 +79,37 @@ Open a terminal on the Pico USB serial port at **115200 baud, 8 data bits, no pa
 
 RomWBW also includes ROM applications. Disk support and available applications depend on the selected boot option and the supplied disk images. Files saved to a RAM disk may be lost when power is removed; save important work to a persistent SD-backed disk and keep a separate backup of the card.
 
+## Using CP/M
+
+CP/M is a command-line operating system. At its prompt (often `A>`), type a command and press Enter. Commands are generally entered without a file extension when starting a program; CP/M finds the matching `.COM` file.
+
+| Command | Example | What it does |
+| --- | --- | --- |
+| `DIR` | `DIR` | Lists files on the current drive and user area. |
+| `TYPE` | `TYPE README.TXT` | Displays a text file. |
+| Change drive | `B:` | Switches to drive B, if available. |
+| Start a program | `MBASIC` | Starts `MBASIC.COM`, if it is on the current drive/user area or command search path. |
+| `ERA` | `ERA OLD.TXT` | Deletes the named file. Check the name carefully before pressing Enter. |
+
+The available commands depend on the CP/M version and the files on the current drive. If a command is not recognized, use `DIR` to check that its program is present. To return from an application to CP/M, use that application's exit command; for example, Microsoft BASIC commonly uses `SYSTEM`.
+
+## A first Microsoft BASIC program
+
+The card includes Microsoft BASIC for RunCPM (start it with `MBASIC` at the CP/M prompt). Other systems may provide a different BASIC dialect, so prompts and file commands can vary. This simple numbered program works in many classic BASIC versions:
+
+```basic
+10 FOR I=1 TO 10
+20 PRINT I
+30 NEXT I
+40 END
+```
+
+Enter each numbered line at the BASIC prompt, then type `RUN` and press Enter. It prints the numbers 1 through 10. In many versions, `LIST` displays the program and `NEW` clears it from memory. Save and load commands differ between BASIC versions; check that version's help or documentation before using them.
+
 ## More help
 
 - [Apple1-pico source project](https://github.com/coopzone-dc/Apple1-pico)
-- [RunCPM Pico SDK source project](https://github.com/coopzone-dc/RunCPM_using_pico_sdk)
+- [RunCPM Pico SDK project](https://github.com/coopzone-dc/RunCPM_using_pico_sdk)
 - [RC2040 source project](https://github.com/coopzone-dc/RC2040)
 - [RC2040-ROMWBW source project](https://github.com/coopzone-dc/RC2040-ROMWBW)
 - [RomWBW documentation](https://wwarthen.github.io/RomWBW/)
