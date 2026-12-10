@@ -1,20 +1,28 @@
-# Pi Pico Emulator SD Card
+# Pi Pico Retro Computer SD Card
 
-This SD card provides files for four retro computer firmware options for the Raspberry Pi Pico and Pico 2: Apple-1, RunCPM, RC2040, and RC2040-ROMWBW. The `sdcard.zip` archive contains the prepared SD card layout, including each system's files and firmware UF2s. The standalone `uf2/` and `uf2_pico2/` folders contain firmware builds for the original Pico (RP2040) and Pico 2 (RP2350), respectively.
+This project provides a prepared SD card image and firmware for four retro computer systems that run on a Raspberry Pi Pico (RP2040) or Pico 2 (RP2350): Apple-1, RunCPM, RC2040, and RC2040 with RomWBW.
 
-## Firmware options
+## Get started
 
-- **Apple-1** — 6502 Apple-1 emulator with Woz Monitor, tape images, and BASIC files under `apple1/`.
-- **RunCPM** — Z80 CP/M emulator; its drive and user-area folders are under `runcpm/`.
-- **RC2040** — RC2014-style Z80 system with its files under `rc2040/`.
-- **RC2040-ROMWBW** — RC2040 running RomWBW, with ROMs and disk images under `romwbw/`.
+1. Unzip `sdcard.zip` onto a FAT32 SD card. Copy the contents of the archive's `sd-card` folder to the card's top level. Keep the system folders (`apple1`, `runcpm`, `rc2040`, and `romwbw`) together; each firmware uses its own folder.
+2. Choose a firmware build: use `uf2/` for the original Pico or `uf2_pico2/` for Pico 2. Firmware files are `apple1.uf2`, `apple1_withACIA.uf2`, `runcpm.uf2`, `RC2040.uf2`, and `RomWBW.uf2`.
+3. Connect the board to your computer while holding **BOOTSEL**. Release the button when the USB drive appears, then copy the chosen `.uf2` file to it. The board restarts into that system.
+4. Open a serial terminal on the board's USB serial port. Settings depend on the selected system; see its guide below. If you change systems, copy the corresponding firmware again. Leave the SD card inserted while using the system.
 
-## Select and flash firmware
+The supplied card includes starter files and disk images. Back up the card on your computer before changing its contents.
 
-1. Choose a UF2 from `uf2/` for a Raspberry Pi Pico or `uf2_pico2/` for a Pico 2. The supported firmware files are `apple1.uf2`, `runcpm.uf2`, `RC2040.uf2`, and `RomWBW.uf2` (for RC2040-ROMWBW). Apple-1 also has an `apple1_withACIA.uf2` build.
-2. Hold **BOOTSEL** while connecting the board to your computer by USB, then release the button. The board appears as a drive named `RPI-RP2` or `RP2350`.
-3. Copy the chosen UF2 file to that drive. The board reboots into the selected firmware. Keep the prepared SD card inserted for the system files and data.
+## Choose a system
 
-## Quick-start guides
+- [Apple-1](pi-pico-emulator.md#apple-1): Woz Monitor, Integer BASIC, and other tape images.
+- [RunCPM](pi-pico-emulator.md#runcpm): CP/M with files stored in folders on the SD card.
+- [RC2040](pi-pico-emulator.md#rc2040): an RC2014-style Z80 system with monitor, BASIC, and CP/M disk images.
+- [RC2040 with RomWBW](pi-pico-emulator.md#rc2040-with-romwbw): RomWBW with CP/M, Z-System, BASIC, and disk images.
 
-The combined [pi-pico-emulator.md](pi-pico-emulator.md) guide includes operating instructions for all four options. See its sections titled **Apple-1 on Pi Pico**, **RunCPM on Pi Pico**, **RC2040 on Pi Pico**, and **RC2040-ROMWBW on Pi Pico**. The same guide is included in PDF form as [pi-pico-emulator.pdf](pi-pico-emulator.pdf).
+The full [operating guide](pi-pico-emulator.md) is also available as [PDF](pi-pico-emulator.pdf).
+
+## Project sources
+
+- [Apple1-pico](https://github.com/coopzone-dc/Apple1-pico)
+- [RunCPM using Pico SDK](https://github.com/coopzone-dc/RunCPM_using_pico_sdk)
+- [RC2040](https://github.com/coopzone-dc/RC2040)
+- [RC2040-ROMWBW](https://github.com/coopzone-dc/RC2040-ROMWBW)
