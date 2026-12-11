@@ -114,3 +114,14 @@ Enter each numbered line at the BASIC prompt, then type `RUN` and press Enter. I
 - [RC2040-ROMWBW source project](https://github.com/coopzone-dc/RC2040-ROMWBW)
 - [RomWBW documentation](https://wwarthen.github.io/RomWBW/)
 - Read `rc2040/README.md`, `romwbw/readme.md`, and `runcpm/A/0/1STREAD.ME` on the supplied card for details specific to the included files.
+
+## Credits
+
+This bundle brings together separate emulator projects and pre-existing software. The original authors retain credit for their work; the firmware and disk contents may carry different license terms.
+
+- **Apple-1:** The [Apple1-pico project](https://github.com/coopzone-dc/Apple1-pico) provides the Pico emulator and cassette interface. The Woz Monitor, Integer BASIC, and Apple Cassette Interface are based on Steve Wozniak's original Apple-1 software and design.
+- **RunCPM:** [RunCPM](https://github.com/MockbaTheBorg/RunCPM) was created by Marcelo Dantas, with testing and contributions from Tom L. Burnett and Krzysztof Klis. The Pico SDK port is maintained in the [RunCPM Pico SDK project](https://github.com/coopzone-dc/RunCPM_using_pico_sdk).
+- **RC2040:** The [RC2040 project](https://github.com/coopzone-dc/RC2040) builds on Z80 emulation work by EtchedPixels and software and ROM contributions from Grant Searle, Mitch Lalovic, and Spencer Owen. Guido (guidol70) helped with disk image formats and disk definitions.
+- **RomWBW:** The [RC2040-ROMWBW project](https://github.com/coopzone-dc/RC2040-ROMWBW) adapts [RomWBW](https://github.com/wwarthen/RomWBW), created by Wayne Warthen with contributions from the RomWBW and RC2014 communities.
+
+The supplied CP/M utilities, ROMs, disk images, and libraries have their own authors and terms. See the notices and documentation included with each project and on the SD card for further attribution and licensing details.
