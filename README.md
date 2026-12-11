@@ -20,6 +20,13 @@ The supplied card includes starter files and disk images. Back up the card on yo
 
 The full [operating guide](pi-pico-emulator.md) is also available as [PDF](pi-pico-emulator.pdf).
 
+## PCB files and circuit overview
+
+- **Schematic:** [schematic/Schematic_pico-runcpm_2026-12-11.svg](schematic/Schematic_pico-runcpm_2026-12-11.svg)
+- **Gerber and drill files:** [gerbers/Gerber_pico-runcpm_PCB_pico-runcpm_2026-12-11.zip](gerbers/Gerber_pico-runcpm_PCB_pico-runcpm_2026-12-11.zip), ready to provide to a PCB manufacturer.
+
+The schematic is for the Pico-based board used by these emulator projects. The Pico connects to the microSD card over SPI for system files and disk images. It also includes a reset switch and cassette audio connections: GP0 provides audio output, while GP26/ADC0 receives audio through a biasing and coupling network. The circuit lets compatible firmware use a physical cassette recorder as well as the SD-card tape images described in the operating guide.
+
 ## Project sources
 
 - [Apple1-pico](https://github.com/coopzone-dc/Apple1-pico)
