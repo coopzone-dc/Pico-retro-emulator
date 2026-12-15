@@ -46,7 +46,7 @@ AUTO
 E000.EFFF
 ```
 
-(Alternatively, load BASIC into \$E000–\$EFFF via physical cassette or Woz Monitor hex dump and save it directly from the emulator using `*E000.EFFFW BASIC.DAT AUTO`.)  
+(Alternatively, load BASIC into \$E000–\$EFFF via physical cassette or Woz Monitor hex dump and save it directly from the emulator, enter C100R to reach the SDcard/Tape software, then `*E000.EFFFW BASIC.DAT AUTO`.)  
 2\. Type `E000R` at the `\` prompt to cold-start Integer BASIC (`>` prompt).  
 3\. If you press Ctrl-\] to return to the Woz Monitor, type `E2B3R` to warm-start BASIC without erasing your program in RAM.
 
