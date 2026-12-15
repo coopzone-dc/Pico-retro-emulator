@@ -35,6 +35,8 @@ Upon boot or reset, the Woz Monitor displays a `\` prompt:
 
 # **3\. Setting Up & Running Apple-1 Integer BASIC (\$E000)**
 
+Note: a version of Basic is already on the sd-card and autoloads, you only need to do this if you have a specific ROM image you want to try.
+
 To load Integer BASIC automatically at boot:
 
 1. Copy the 4,096-byte binary image to `/apple1/tape/BASIC.DAT` on the SD card and create `/apple1/tape/BASIC.MAP` containing:
