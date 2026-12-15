@@ -18,7 +18,7 @@ The supplied card includes starter files and disk images. Back up the card on yo
 - [RC2040](pi-pico-emulator.md#rc2040): an RC2014-style Z80 system with monitor, BASIC, and CP/M disk images.
 - [RC2040 with RomWBW](pi-pico-emulator.md#rc2040-with-romwbw): RomWBW with CP/M, Z-System, BASIC, and disk images.
 
-The full [operating guide](pi-pico-emulator.md) is also available as [PDF](pi-pico-emulator.pdf).
+The full [operating guide](pi-pico-emulator.md) also available is a userguide [UserGuide](userguide.md).
 
 ## PCB files and circuit overview
 
