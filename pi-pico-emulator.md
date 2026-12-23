@@ -1,10 +1,10 @@
-# Raspberry Pi Pico Retro Computers: Quick Start
+# Pico Retro Computers: Quick Start
 
 This guide covers the four systems included with this SD card. You can switch systems by copying a different firmware file to the Pico; the supplied SD card has separate folders for their files.
 
 ## Before you start
 
-- A Raspberry Pi Pico (RP2040) or Pico 2 (RP2350).
+- A Pico (RP2040) or Pico 2 (RP2350).
 - A microSD card with the supplied files, inserted in the Pico-based board.
 - A USB data cable and a serial terminal program, such as PuTTY, Tera Term, CoolTerm, minicom, or tio.
 

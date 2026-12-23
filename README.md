@@ -1,6 +1,6 @@
-# Pi Pico Retro Computer SD Card
+# Pico Retro Computer SD Card
 
-This project provides a prepared SD card image and firmware for four retro computer systems that run on a Raspberry Pi Pico (RP2040) or Pico 2 (RP2350): Apple-1, RunCPM, RC2040, and RC2040 with RomWBW.
+This project provides a prepared SD card image and firmware for four retro computer systems that run on a Pico (RP2040) or Pico 2 (RP2350): Apple-1, RunCPM, RC2040, and RC2040 with RomWBW.
 
 ## Get started
 
