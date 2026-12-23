@@ -5,7 +5,7 @@ This project provides a prepared SD card image and firmware for four retro compu
 ## Get started
 
 1. GitHub cannot upload the large disk image files individually, so they are provided inside `sdcard.zip`. Unzip the archive, then copy the contents of its `sd-card` folder to a FAT32 SD card's top level. Keep the system folders (`apple1`, `runcpm`, `rc2040`, and `romwbw`) together; each firmware uses its own folder.
-2. Choose a firmware build: use `uf2/` for the original Pico or `uf2_pico2/` for Pico 2. Firmware files are `apple1.uf2`, `apple1_withACIA.uf2`, `runcpm.uf2`, `RC2040.uf2`, and `RomWBW.uf2`.
+2. Choose the matching firmware from `uf2/` (Pico) or `uf2_pico2/` (Pico 2). Builds without `_spi` use the current SD-card library and are recommended for modern cards. Builds with `_spi` use the legacy library for older SD cards under 2 GB.
 3. Connect the board to your computer while holding **BOOTSEL**. Release the button when the USB drive appears, then copy the chosen `.uf2` file to it. The board restarts into that system.
 4. Open a serial terminal on the board's USB serial port. Settings depend on the selected system; see its guide below. If you change systems, copy the corresponding firmware again. Leave the SD card inserted while using the system.
 
