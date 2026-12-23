@@ -61,7 +61,7 @@ RunCPM starts a CP/M command prompt in the terminal. The supplied card includes 
 
 Files in the card folders correspond to CP/M drives and user areas. For example, `runcpm/A/0/` is drive A, user 0. You can add or remove ordinary CP/M files by copying them to or from the matching folder on a computer, while the Pico is disconnected. Keep the existing directory structure. Use CP/M commands such as `DIR` to see files and `MBASIC` to start BASIC.
 
-The included card has a ready-to-use system. For build instructions, firmware options, and other RunCPM-specific details, see the [RunCPM Pico SDK project on GitHub](https://github.com/coopzone-dc/RunCPM_using_pico_sdk). These steps are for developers and are not required for normal use.
+The included card has a ready-to-use system. It runs CP/M 3 by default. For build options, including CP/M 2.2 and legacy SD-card support for cards under 2 GB, see the [RunCPM Pico SDK project](https://github.com/coopzone-dc/RunCPM_using_pico_sdk). These steps are for developers and are not required for normal use.
 
 ## RC2040
 
@@ -69,13 +69,13 @@ Use `RC2040.uf2`. This build uses the files in the card's `rc2040` folder. The f
 
 Open a terminal on the Pico USB serial port. At the Small Computer Monitor (`*`) prompt, commands are entered in hexadecimal and are not case-sensitive. The included ROM provides a monitor, BASIC, and CP/M options. Common monitor commands include `*HELP` for commands, `*BASIC` to start BASIC, `*CPM` to start CP/M, and `*M 8000` to display memory. Available commands depend on the ROM build; `*HELP` shows what this build supports.
 
-Use `*CPM` to start the included CP/M environment. The SD-card image and configuration are already supplied. Do not change image formats or configuration unless you are intentionally preparing a different disk setup.
+Use `*CPM` to start the included CP/M environment. The supplied `rc2040.ini` selects the SIO ROM, USB console, and `CPM Inc Transient Apps SIO2.img` disk image at 250 MHz. The SD-card image and configuration are ready to use; see `rc2040/README.md` for port and hardware details.
 
 ## RomWBW
 
 Use `RomWBW.uf2`. This build reads its files from the card's `romwbw` folder. The folder includes a RomWBW ROM, disk images, and configuration. Keep these files together. The bundled note at `romwbw/readme.md` describes the advanced configuration and disk image requirements.
 
-Open a terminal on the Pico USB serial port at **115200 baud, 8 data bits, no parity, 1 stop bit (8N1)**. At the `Boot [H=Help]:` prompt, enter `H` and press Enter to see the commands available in this build. The included configuration provides boot options for CP/M and Z-System; use the boot prompt's help to select an operating system or disk.
+Open a terminal on the Pico USB serial port at **115200 baud, 8 data bits, no parity, 1 stop bit (8N1)**. At the `Boot [H=Help]:` prompt, enter `H` and press Enter to see the commands available in this build. The supplied configuration selects the Pico ROM and a combined 1K disk image at 250 MHz and 1.20 V. Only one 1K image can be loaded at a time. RomWBW supports CP/M 3 and ZPM3 with the Pico's RAM disks disabled; use the boot prompt help to select an operating system or disk.
 
 RomWBW also includes ROM applications. Disk support and available applications depend on the selected boot option and the supplied disk images. Files saved to a RAM disk may be lost when power is removed; save important work to a persistent SD-backed disk and keep a separate backup of the card.
 
